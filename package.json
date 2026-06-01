@@ -1,0 +1,78 @@
+{
+  "name": "@entrolytics/fastify-middleware",
+  "version": "2.2.1",
+  "description": "Fastify plugin for Entrolytics - First-party growth analytics for the edge",
+  "keywords": [
+    "analytics",
+    "entrolytics",
+    "fastify",
+    "nodejs",
+    "plugin",
+    "tracking"
+  ],
+  "homepage": "https://entrolytics.click",
+  "bugs": {
+    "url": "https://github.com/entrolytics/fastify-middleware/issues"
+  },
+  "license": "MIT",
+  "author": "Entrolytics <hey@entrolytics.click>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/entrolytics/fastify-middleware",
+    "directory": "packages/middleware/fastify"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "vp pack --watch",
+    "build": "vp pack",
+    "check": "vp check",
+    "lint": "vp lint --fix . && vp fmt --write .",
+    "lint:check": "vp lint . && vp fmt --check .",
+    "lint:fix-unsafe": "vp lint -f stylish --import-plugin --type-aware --type-check --vitest-plugin --fix --fix-suggestions --fix-dangerously .",
+    "format": "vp fmt --write .",
+    "test": "vp test run",
+    "typecheck": "tsgo --noEmit",
+    "test:watch": "vp test",
+    "prepublishOnly": "vp run build"
+  },
+  "dependencies": {
+    "fastify-plugin": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "fastify": "^5.8.5",
+    "fastify-plugin": "^5.1.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.14",
+    "vite-plus": "^0.1.23",
+    "vitest": "^4.1.7"
+  },
+  "peerDependencies": {
+    "fastify": ">=5.8.5"
+  },
+  "engines": {
+    "node": ">=24.x"
+  },
+  "packageManager": "pnpm@11.5.0"
+
+  
+}
