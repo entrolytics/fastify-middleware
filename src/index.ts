@@ -121,6 +121,7 @@ const entrolyticsPlugin: FastifyPluginAsync<EntrolyticsConfig> = async (fastify,
     try {
       const payload = {
         websiteId,
+        eventId: randomUUID(),
         sessionId: req.entrolyticsIds?.sessionId ?? randomUUID(),
         visitorId: req.entrolyticsIds?.visitorId ?? randomUUID(),
         url: `${requestProtocol(req)}://${requestHost(req)}${req.url}`,
