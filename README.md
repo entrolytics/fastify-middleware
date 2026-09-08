@@ -275,7 +275,7 @@ Track a page view.
 ## Compatibility
 
 - Fastify 4.x and 5.x
-- Node.js 24.x or higher
+- Node.js 24.20.0 or higher
 
 ## License
 

@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHmac, randomUUID } from "node:crypto";
 import type { FastifyPluginAsync, FastifyReply, FastifyRequest } from "fastify";
 import fp from "fastify-plugin";
 
@@ -27,9 +27,7 @@ declare module "fastify" {
   }
 }
 
-const VISITOR_COOKIE_NAME = "entrolytics_vid";
 const SESSION_COOKIE_NAME = "entrolytics_sid";
-const VISITOR_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 const SESSION_COOKIE_MAX_AGE = 60 * 30;
 
 function parseCookies(header?: string): Record<string, string> {
@@ -78,6 +76,7 @@ function buildCookie(name: string, value: string, secure: boolean, maxAge?: numb
 function getTrackingIds(
   request: FastifyRequest,
   reply: FastifyReply,
+  apiKey: string,
 ): {
   sessionId: string;
   visitorId: string;
@@ -85,15 +84,8 @@ function getTrackingIds(
   const cookies = parseCookies(request.headers.cookie);
   const secure = requestProtocol(request) === "https";
 
-  const visitorId = cookies[VISITOR_COOKIE_NAME] || randomUUID();
   const sessionId = cookies[SESSION_COOKIE_NAME] || randomUUID();
-
-  if (!cookies[VISITOR_COOKIE_NAME]) {
-    appendSetCookie(
-      reply,
-      buildCookie(VISITOR_COOKIE_NAME, visitorId, secure, VISITOR_COOKIE_MAX_AGE),
-    );
-  }
+  const visitorId = deriveDailyVisitorId(request, apiKey);
 
   appendSetCookie(
     reply,
@@ -101,6 +93,17 @@ function getTrackingIds(
   );
 
   return { sessionId, visitorId };
+}
+
+function deriveDailyVisitorId(request: FastifyRequest, apiKey: string): string {
+  const day = new Date().toISOString().slice(0, 10);
+  const digest = createHmac("sha256", apiKey)
+    .update(`${day}\0${request.ip}\0${request.headers["user-agent"] ?? ""}`)
+    .digest();
+  digest[6] = (digest[6] & 0x0f) | 0x40;
+  digest[8] = (digest[8] & 0x3f) | 0x80;
+  const hex = digest.subarray(0, 16).toString("hex");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
 const entrolyticsPlugin: FastifyPluginAsync<EntrolyticsConfig> = async (fastify, options) => {
@@ -132,7 +135,6 @@ const entrolyticsPlugin: FastifyPluginAsync<EntrolyticsConfig> = async (fastify,
           ...properties,
           method: req.method,
           user_agent: req.headers["user-agent"],
-          ip: req.ip,
           framework: "fastify",
         },
       };
@@ -160,17 +162,10 @@ const entrolyticsPlugin: FastifyPluginAsync<EntrolyticsConfig> = async (fastify,
     }
   };
 
-  const noopTrackingMethods: TrackingMethods = {
-    track: async () => {},
-    identify: async () => {},
-    page: async () => {},
-  };
-
-  // Initial decoration with no-op implementation (replaced per-request in hook)
-  fastify.decorateRequest("entrolytics", noopTrackingMethods);
+  fastify.decorateRequest("entrolytics");
 
   fastify.addHook("onRequest", async (request, reply) => {
-    request.entrolyticsIds = getTrackingIds(request, reply);
+    request.entrolyticsIds = getTrackingIds(request, reply, apiKey);
     request.entrolytics = {
       track: (event: string, properties?: Record<string, unknown>) =>
         trackEvent(request, event, properties),
@@ -184,14 +179,10 @@ const entrolyticsPlugin: FastifyPluginAsync<EntrolyticsConfig> = async (fastify,
   });
 
   if (trackPageViews) {
-    fastify.addHook("onRequest", async (request, _reply) => {
-      trackEvent(request, "page", {
+    fastify.addHook("onRequest", async (request) => {
+      await trackEvent(request, "page", {
         page_name: request.url,
         referrer: request.headers.referer,
-      }).catch((err) => {
-        if (debug) {
-          fastify.log.error({ err }, "[Entrolytics] Page view tracking failed");
-        }
       });
     });
   }
@@ -199,13 +190,9 @@ const entrolyticsPlugin: FastifyPluginAsync<EntrolyticsConfig> = async (fastify,
   if (trackErrors) {
     fastify.addHook("onResponse", async (request, reply) => {
       if (reply.statusCode >= 400) {
-        trackEvent(request, "error", {
+        await trackEvent(request, "error", {
           status_code: reply.statusCode,
           path: request.url,
-        }).catch((err) => {
-          if (debug) {
-            fastify.log.error({ err }, "[Entrolytics] Error tracking failed");
-          }
         });
       }
     });
@@ -213,7 +200,7 @@ const entrolyticsPlugin: FastifyPluginAsync<EntrolyticsConfig> = async (fastify,
 };
 
 export default fp(entrolyticsPlugin, {
-  fastify: ">=4.x",
+  fastify: ">=5.8.5",
   name: "@entrolytics/fastify-middleware",
 });
 
