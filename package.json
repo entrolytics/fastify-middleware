@@ -1,6 +1,6 @@
 {
   "name": "@entrolytics/fastify-middleware",
-  "version": "2.2.1",
+  "version": "3.0.0",
   "description": "Fastify plugin for Entrolytics - First-party growth analytics for the edge",
   "keywords": [
     "analytics",
@@ -50,7 +50,7 @@
     "lint:fix-unsafe": "vp lint -f stylish --import-plugin --type-aware --type-check --vitest-plugin --fix --fix-suggestions --fix-dangerously .",
     "format": "vp fmt --write .",
     "test": "vp test run",
-    "typecheck": "tsgo --noEmit",
+    "typecheck": "tsc --noEmit",
     "test:watch": "vp test",
     "prepublishOnly": "vp run build"
   },
@@ -58,20 +58,19 @@
     "fastify-plugin": "^6.0.0"
   },
   "devDependencies": {
-    "@types/node": "^26.1.1",
-    "@typescript/native-preview": "latest",
-    "fastify": "^5.10.0",
+    "@types/node": "^26.5.0",
+    "fastify": "^5.12.3",
     "fastify-plugin": "^5.1.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.1.4",
-    "vite-plus": "^0.2.4",
-    "vitest": "^4.1.10"
+    "typescript": "next",
+    "vite": "^8.2.2",
+    "vite-plus": "^0.3.1",
+    "vitest": "^5.0.0"
   },
   "peerDependencies": {
     "fastify": ">=5.8.5"
   },
   "engines": {
-    "node": ">=24.x"
+    "node": ">=24.20.0"
   },
-  "packageManager": "pnpm@11.10.0"
+  "packageManager": "pnpm@11.26.0"
 }
