@@ -199,12 +199,14 @@ const entrolyticsPlugin: FastifyPluginAsync<EntrolyticsConfig> = async (fastify,
   }
 };
 
-export default fp(entrolyticsPlugin, {
+const entrolyticsFastifyPlugin: FastifyPluginAsync<EntrolyticsConfig> = fp(entrolyticsPlugin, {
   fastify: ">=5.8.5",
   name: "@entrolytics/fastify-middleware",
 });
 
-export const entrolyticsFastify = entrolyticsPlugin;
+export default entrolyticsFastifyPlugin;
+
+export const entrolyticsFastify: FastifyPluginAsync<EntrolyticsConfig> = entrolyticsPlugin;
 
 function requestProtocol(req: FastifyRequest): string {
   const forwardedProto = req.headers["x-forwarded-proto"];

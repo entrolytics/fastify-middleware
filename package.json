@@ -62,9 +62,8 @@
     "fastify": "^5.12.3",
     "fastify-plugin": "^5.1.0",
     "typescript": "next",
-    "vite": "^8.2.2",
-    "vite-plus": "^0.3.1",
-    "vitest": "^5.0.0"
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
   },
   "peerDependencies": {
     "fastify": ">=5.8.5"

@@ -10,9 +10,7 @@ export default defineConfig({
     sourcemap: true,
     treeshake: true,
     minify: false,
-    deps: {
-      neverBundle: ["fastify", "fastify-plugin"],
-    },
+    deps: { resolveDepSubpath: true, neverBundle: ["fastify", "fastify-plugin"] },
   },
   run: {
     cache: {
