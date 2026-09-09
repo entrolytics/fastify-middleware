@@ -42,17 +42,17 @@
     "access": "public"
   },
   "scripts": {
-    "dev": "vp pack --watch",
-    "build": "vp pack",
-    "check": "vp check",
-    "lint": "vp lint --fix . && vp fmt --write .",
-    "lint:check": "vp lint . && vp fmt --check .",
-    "lint:fix-unsafe": "vp lint -f stylish --import-plugin --type-aware --type-check --vitest-plugin --fix --fix-suggestions --fix-dangerously .",
-    "format": "vp fmt --write .",
-    "test": "vp test run",
+    "dev": "tsdown --watch",
+    "build": "tsdown",
+    "check": "tsc --noEmit",
+    "lint": "oxlint --fix . && oxfmt --write .",
+    "lint:check": "oxlint . && oxfmt --check .",
+    "lint:fix-unsafe": "oxlint -f stylish --import-plugin --type-aware --type-check --vitest-plugin --fix --fix-suggestions --fix-dangerously .",
+    "format": "oxfmt --write .",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "test:watch": "vp test",
-    "prepublishOnly": "vp run build"
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm build"
   },
   "dependencies": {
     "fastify-plugin": "^6.0.0"
@@ -61,9 +61,11 @@
     "@types/node": "^26.5.0",
     "fastify": "^5.12.3",
     "fastify-plugin": "^5.1.0",
+    "oxfmt": "^0.67.0",
+    "oxlint": "^1.82.0",
+    "tsdown": "^0.23.0",
     "typescript": "next",
-    "vite": "catalog:",
-    "vite-plus": "catalog:"
+    "vitest": "^5.0.0"
   },
   "peerDependencies": {
     "fastify": ">=5.8.5"
