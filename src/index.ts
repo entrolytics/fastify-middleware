@@ -77,6 +77,7 @@ function getTrackingIds(
   request: FastifyRequest,
   reply: FastifyReply,
   apiKey: string,
+  websiteId: string,
 ): {
   sessionId: string;
   visitorId: string;
@@ -85,7 +86,7 @@ function getTrackingIds(
   const secure = requestProtocol(request) === "https";
 
   const sessionId = cookies[SESSION_COOKIE_NAME] || randomUUID();
-  const visitorId = deriveDailyVisitorId(request, apiKey);
+  const visitorId = deriveDailyVisitorId(request, apiKey, websiteId);
 
   appendSetCookie(
     reply,
@@ -95,10 +96,15 @@ function getTrackingIds(
   return { sessionId, visitorId };
 }
 
-function deriveDailyVisitorId(request: FastifyRequest, apiKey: string): string {
+/**
+ * A site-scoped visitor id that rotates at midnight UTC, derived from the visitor's IP address and
+ * user agent. The API identifies browser visitors the same way, with a daily keyed hash and no
+ * cookie; the message matches the other Entrolytics server SDKs so one visitor gets one id.
+ */
+function deriveDailyVisitorId(request: FastifyRequest, apiKey: string, websiteId: string): string {
   const day = new Date().toISOString().slice(0, 10);
   const digest = createHmac("sha256", apiKey)
-    .update(`${day}\0${request.ip}\0${request.headers["user-agent"] ?? ""}`)
+    .update(`${websiteId}\0${day}\0${request.ip}\0${request.headers["user-agent"] ?? ""}`)
     .digest();
   digest[6] = (digest[6] & 0x0f) | 0x40;
   digest[8] = (digest[8] & 0x3f) | 0x80;
@@ -148,6 +154,9 @@ const entrolyticsPlugin: FastifyPluginAsync<EntrolyticsConfig> = async (fastify,
         headers: {
           "Content-Type": "application/json",
           "x-api-key": apiKey,
+          // The API attributes and bot-screens the visitor only from these headers.
+          ...(req.headers["user-agent"] && { "X-Forwarded-User-Agent": req.headers["user-agent"] }),
+          "X-Forwarded-For": req.ip,
         },
         body: JSON.stringify(payload),
       });
@@ -165,7 +174,7 @@ const entrolyticsPlugin: FastifyPluginAsync<EntrolyticsConfig> = async (fastify,
   fastify.decorateRequest("entrolytics");
 
   fastify.addHook("onRequest", async (request, reply) => {
-    request.entrolyticsIds = getTrackingIds(request, reply, apiKey);
+    request.entrolyticsIds = getTrackingIds(request, reply, apiKey, websiteId);
     request.entrolytics = {
       track: (event: string, properties?: Record<string, unknown>) =>
         trackEvent(request, event, properties),
