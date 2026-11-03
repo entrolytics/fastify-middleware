@@ -72,6 +72,8 @@ describe("Fastify middleware", () => {
     const payload: unknown = JSON.parse(request.body);
     // Same inputs as the Next.js and Python SDKs' deriveVisitorId / _derive_visitor_id.
     expect(payload).toHaveProperty("visitorId", "cb36ddfc-3c30-41b4-8d6a-f3928d890509");
+    // The derived id rotates daily, so the API's retention report does not count it.
+    expect(payload).toHaveProperty("visitorIdScope", "daily");
     expect(request.headers).toMatchObject({
       "X-Forwarded-For": "203.0.113.7",
       "X-Forwarded-User-Agent": "Mozilla/5.0 (Macintosh) Safari/605.1.15",

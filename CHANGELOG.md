@@ -15,3 +15,6 @@
 - Every event sent the visitor's raw user agent in `properties.user_agent`, storing it with the
   event's custom properties. It is no longer sent there; the API still receives it in
   `X-Forwarded-User-Agent` for attribution and bot screening.
+- Events did not say how long their `visitorId` identifies the visitor, so the API's retention
+  report, which counts only persistent visitor ids, could not use them. They now send
+  `visitorIdScope: "daily"` for the id derived from the IP address and user agent.

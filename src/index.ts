@@ -111,6 +111,8 @@ const entrolyticsPlugin: FastifyPluginAsync<EntrolyticsConfig> = async (fastify,
         eventId: randomUUID(),
         sessionId: req.entrolyticsIds?.sessionId ?? randomUUID(),
         visitorId: req.entrolyticsIds?.visitorId ?? randomUUID(),
+        // The derived visitor id rotates daily; the random fallback has no defined lifetime.
+        ...(req.entrolyticsIds && { visitorIdScope: "daily" }),
         url: `${requestProtocol(req)}://${requestHost(req)}${req.url}`,
         eventType: event === "page" ? "pageview" : event === "click" ? "click" : "custom_event",
         eventName: event,
