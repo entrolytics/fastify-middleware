@@ -12,3 +12,6 @@
   request without it started a new session. The session id is now derived from the visitor's IP
   address and user agent per 30-minute UTC window, cookieless like the visitor id, and the plugin
   no longer sets a cookie.
+- Every event sent the visitor's raw user agent in `properties.user_agent`, storing it with the
+  event's custom properties. It is no longer sent there; the API still receives it in
+  `X-Forwarded-User-Agent` for attribution and bot screening.

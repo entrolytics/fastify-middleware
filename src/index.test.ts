@@ -81,6 +81,37 @@ describe("Fastify middleware", () => {
     await app.close();
   });
 
+  it("keeps the raw IP and user agent out of event properties", async () => {
+    const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 202 }));
+    vi.stubGlobal("fetch", fetchFn);
+    const app = Fastify();
+    await app.register(entrolyticsFastify, {
+      apiKey: "ent_test",
+      endpoint: "https://api.example.test",
+      trackErrors: false,
+      trackPageViews: false,
+      websiteId,
+    });
+    app.get("/signup", async (request) => {
+      await request.entrolytics.track("signup", { plan: "pro" });
+      return { ok: true };
+    });
+
+    await app.inject({
+      headers: { "user-agent": browser },
+      method: "GET",
+      remoteAddress: "203.0.113.7",
+      url: "/signup",
+    });
+
+    const body = collectedBody(fetchFn.mock.calls[0]!);
+    expect(body.properties).toEqual({ framework: "fastify", method: "GET", plan: "pro" });
+    expect(JSON.stringify(body.properties)).not.toContain(browser);
+    expect(JSON.stringify(body.properties)).not.toContain("203.0.113.7");
+
+    await app.close();
+  });
+
   it("derives one session per visitor per half hour like the other server SDKs", async () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 202 }));

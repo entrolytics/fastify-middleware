@@ -118,7 +118,6 @@ const entrolyticsPlugin: FastifyPluginAsync<EntrolyticsConfig> = async (fastify,
         properties: {
           ...properties,
           method: req.method,
-          user_agent: req.headers["user-agent"],
           framework: "fastify",
         },
       };
