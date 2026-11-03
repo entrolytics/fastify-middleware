@@ -35,7 +35,7 @@ import entrolyticsPlugin from "@entrolytics/fastify-middleware";
 const fastify = Fastify({ logger: true });
 
 await fastify.register(entrolyticsPlugin, {
-  endpoint: "https://entrolytics.click",
+  endpoint: "https://entrolytics.dev",
   apiKey: "your-api-key",
   websiteId: "your-website-id",
   debug: true, // optional
@@ -69,7 +69,7 @@ Page views are tracked automatically for all requests:
 
 ```typescript
 await fastify.register(entrolyticsPlugin, {
-  endpoint: "https://entrolytics.click",
+  endpoint: "https://entrolytics.dev",
   apiKey: "your-api-key",
   websiteId: "your-website-id",
   trackPageViews: true, // enabled by default
@@ -131,7 +131,7 @@ Errors (4xx and 5xx responses) are tracked automatically:
 
 ```typescript
 await fastify.register(entrolyticsPlugin, {
-  endpoint: "https://entrolytics.click",
+  endpoint: "https://entrolytics.dev",
   apiKey: "your-api-key",
   websiteId: "your-website-id",
   trackErrors: true, // enabled by default
@@ -187,7 +187,7 @@ fastify.addHook("onRequest", async (request, reply) => {
 
 ```typescript
 await fastify.register(entrolyticsPlugin, {
-  endpoint: "https://entrolytics.click",
+  endpoint: "https://entrolytics.dev",
   apiKey: "your-api-key",
   websiteId: "your-website-id",
 });
@@ -211,7 +211,7 @@ import fastifyJwt from "@fastify/jwt";
 await fastify.register(fastifyJwt, { secret: "supersecret" });
 
 await fastify.register(entrolyticsPlugin, {
-  endpoint: "https://entrolytics.click",
+  endpoint: "https://entrolytics.dev",
   apiKey: "your-api-key",
   websiteId: "your-website-id",
 });
@@ -275,7 +275,7 @@ Track a page view.
 ## Compatibility
 
 - Fastify 4.x and 5.x
-- Node.js 24.20.0 or higher
+- Node.js 24.22.2 or higher
 
 ## License
 

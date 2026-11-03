@@ -10,12 +10,12 @@
     "plugin",
     "tracking"
   ],
-  "homepage": "https://entrolytics.click",
+  "homepage": "https://entrolytics.dev",
   "bugs": {
     "url": "https://github.com/entrolytics/fastify-middleware/issues"
   },
   "license": "MIT",
-  "author": "Entrolytics <hey@entrolytics.click>",
+  "author": "Entrolytics <hey@entrolytics.dev>",
   "repository": {
     "type": "git",
     "url": "https://github.com/entrolytics/fastify-middleware",
@@ -54,24 +54,21 @@
     "test:watch": "vitest",
     "prepublishOnly": "pnpm build"
   },
-  "dependencies": {
-    "fastify-plugin": "^6.0.0"
-  },
   "devDependencies": {
-    "@types/node": "^26.5.0",
-    "fastify": "^5.12.3",
-    "fastify-plugin": "^5.1.0",
-    "oxfmt": "^0.67.0",
-    "oxlint": "^1.82.0",
-    "tsdown": "^0.23.0",
+    "@types/node": "^26.6.6",
+    "fastify": "^6.0.0-alpha.6",
+    "fastify-plugin": "^6.0.1",
+    "oxfmt": "^0.76.0",
+    "oxlint": "^1.91.0",
+    "tsdown": "^0.23.5",
     "typescript": "next",
-    "vitest": "^5.0.0"
+    "vitest": "^5.1.0"
   },
   "peerDependencies": {
     "fastify": ">=5.8.5"
   },
   "engines": {
-    "node": ">=24.20.0"
+    "node": ">=24.22.2"
   },
-  "packageManager": "pnpm@11.26.0"
+  "packageManager": "pnpm@12.17.0"
 }
