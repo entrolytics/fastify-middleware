@@ -1,0 +1,14 @@
+# Changelog
+
+## Unreleased
+
+### Fixed
+
+- Every tracked response waited for the page view's `/collect` round-trip in the `onRequest` hook.
+  The page view is now sent without delaying the response.
+- A failed send was logged only with `debug: true` and otherwise swallowed. It is now always logged
+  at error level through `request.log`.
+- The session id came from an `entrolytics_sid` cookie the plugin set on every response, and a
+  request without it started a new session. The session id is now derived from the visitor's IP
+  address and user agent per 30-minute UTC window, cookieless like the visitor id, and the plugin
+  no longer sets a cookie.
