@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## [Unreleased]
+
+## [3.0.2] - 2026-11-26
 
 ### Fixed
 
@@ -18,3 +20,6 @@
 - Events did not say how long their `visitorId` identifies the visitor, so the API's retention
   report, which counts only persistent visitor ids, could not use them. They now send
   `visitorIdScope: "daily"` for the id derived from the IP address and user agent.
+
+[Unreleased]: https://github.com/entrolytics/fastify-middleware/compare/v3.0.2...HEAD
+[3.0.2]: https://github.com/entrolytics/fastify-middleware/releases/tag/v3.0.2
