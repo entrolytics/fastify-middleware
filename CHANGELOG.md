@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [3.0.3] - 2026-11-26
+
 ### Changed
 
 - Built and released with pnpm 12.24.0. No code changes.
@@ -25,5 +27,6 @@
   report, which counts only persistent visitor ids, could not use them. They now send
   `visitorIdScope: "daily"` for the id derived from the IP address and user agent.
 
-[Unreleased]: https://github.com/entrolytics/fastify-middleware/compare/v3.0.2...HEAD
+[Unreleased]: https://github.com/entrolytics/fastify-middleware/compare/v3.0.3...HEAD
+[3.0.3]: https://github.com/entrolytics/fastify-middleware/compare/v3.0.2...v3.0.3
 [3.0.2]: https://github.com/entrolytics/fastify-middleware/releases/tag/v3.0.2
