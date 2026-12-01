@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Removed
+
+- Automated test suite and the Vitest dev dependency.
+
 ## [3.0.3] - 2026-11-26
 
 ### Changed

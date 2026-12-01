@@ -9,10 +9,6 @@ build/
 lib/
 *.tsbuildinfo
 
-# Testing
-coverage/
-.nyc_output/
-
 # IDE
 .vscode/
 .idea/

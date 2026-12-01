@@ -47,11 +47,9 @@
     "check": "tsc --noEmit",
     "lint": "oxlint --fix . && oxfmt --write .",
     "lint:check": "oxlint . && oxfmt --check .",
-    "lint:fix-unsafe": "oxlint -f stylish --import-plugin --type-aware --type-check --vitest-plugin --fix --fix-suggestions --fix-dangerously .",
+    "lint:fix-unsafe": "oxlint -f stylish --import-plugin --type-aware --type-check --fix --fix-suggestions --fix-dangerously .",
     "format": "oxfmt --write .",
-    "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "test:watch": "vitest",
     "prepublishOnly": "pnpm build"
   },
   "devDependencies": {
@@ -61,8 +59,7 @@
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "tsdown": "^0.23.7",
-    "typescript": "next",
-    "vitest": "^5.1.2"
+    "typescript": "next"
   },
   "peerDependencies": {
     "fastify": ">=5.8.5"
