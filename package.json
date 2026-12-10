@@ -1,6 +1,6 @@
 {
   "name": "@entrolytics/fastify-middleware",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "description": "Fastify plugin for Entrolytics - First-party growth analytics for the edge",
   "keywords": [
     "analytics",
